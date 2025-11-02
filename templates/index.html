@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحلول الذكية للتسويق</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-generate:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-clear {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-clear:hover {
+            background: #e0e0e0;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-right: 4px solid #667eea;
+            border-radius: 8px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .result-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 14px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .error {
+            background: #fee;
+            border-right-color: #e74c3c;
+            color: #c0392b;
+        }
+
+        .success {
+            background: #efe;
+            border-right-color: #27ae60;
+            color: #27ae60;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+        }
+
+        .copy-btn.copied {
+            background: #27ae60;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 الحلول الذكية للتسويق</h1>
+            <p>ولّد محتوى تسويقي ذكي وجذاب باستخدام الذكاء الاصطناعي</p>
+        </div>
+
+        <form id="marketingForm">
+            <div class="form-group">
+                <label for="productName">اسم المنتج أو الخدمة *</label>
+                <input type="text" id="productName" name="productName" placeholder="مثال: تطبيق إدارة المشاريع" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productDescription">وصف المنتج *</label>
+                <textarea id="productDescription" name="productDescription" placeholder="صف المنتج أو الخدمة بالتفصيل..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="targetAudience">الجمهور المستهدف *</label>
+                <input type="text" id="targetAudience" name="targetAudience" placeholder="مثال: رواد الأعمال والشركات الصغيرة" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contentType">نوع المحتوى المطلوب *</label>
+                <select id="contentType" name="contentType" required>
+                    <option value="إعلان قصير">إعلان قصير (280 حرف)</option>
+                    <option value="عنوان جذاب">عنوان جذاب</option>
+                    <option value="وصف طويل">وصف طويل</option>
+                    <option value="نص إعلاني احترافي">نص إعلاني احترافي</option>
+                    <option value="أفكار لحملة تسويقية">أفكار لحملة تسويقية</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-generate">توليد المحتوى</button>
+                <button type="reset" class="btn-clear">مسح</button>
+            </div>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>جاري توليد المحتوى...</p>
+        </div>
+
+        <div class="result" id="result">
+            <h3>المحتوى المُولَّد:</h3>
+            <div class="result-content" id="resultContent"></div>
+            <button class="copy-btn" id="copyBtn">📋 نسخ</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('marketingForm');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+        const resultContent = document.getElementById('resultContent');
+        const copyBtn = document.getElementById('copyBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                product_name: document.getElementById('productName').value,
+                product_description: document.getElementById('productDescription').value,
+                target_audience: document.getElementById('targetAudience').value,
+                content_type: document.getElementById('contentType').value
+            };
+
+            loading.style.display = 'block';
+            result.classList.remove('show', 'success', 'error');
+
+            try {
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                loading.style.display = 'none';
+
+                if (data.success) {
+                    resultContent.textContent = data.content;
+                    result.classList.add('show', 'success');
+                } else {
+                    resultContent.textContent = data.error || 'حدث خطأ غير متوقع';
+                    result.classList.add('show', 'error');
+                }
+            } catch (error) {
+                loading.style.display = 'none';
+                resultContent.textContent = 'خطأ في الاتصال بالخادم: ' + error.message;
+                result.classList.add('show', 'error');
+            }
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const text = resultContent.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                copyBtn.textContent = '✅ تم النسخ';
+                setTimeout(() => {
+                    copyBtn.textContent = '📋 نسخ';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
